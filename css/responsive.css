@@ -1334,31 +1334,21 @@ section[id] { scroll-margin-top: 90px; }
   .process-section .mobile-circle { width: 300px; height: 300px; max-width: 80vw; max-height: 80vw; }
 }
 
-/* --- Projects: grid layout at every size (no horizontal scroll) ---
-   The old 450vh sticky horizontal-scroll left a long black screen on
-   laptops once the cards had translated past. Show all projects in a
-   normal grid instead; !important beats the inline height/transform
-   that script.min.js sets. */
-.portfolio-section .horizontal-scroll-container { height: auto !important; }
-.portfolio-section .sticky-wrapper { position: static; height: auto; }
-.portfolio-section .relative-use { overflow: visible; height: auto; }
-.portfolio-section .all-portfolio {
-  position: static; transform: none !important;
-  width: 100%; height: auto;
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 48px 32px; align-items: start; padding: 0 8px;
-}
-.portfolio-section .single-portfolio {
-  width: 100%; max-width: 100%; height: auto; margin: 0;
-}
-.portfolio-section .single-portfolio .portfolio-img { height: auto; aspect-ratio: 16 / 10; }
-.portfolio-section .single-portfolio .portfolio-text { height: auto; }
-.portfolio-section .single-portfolio h6,
-.portfolio-section .single-portfolio p,
-.portfolio-section .single-portfolio span { white-space: normal; }
-@media (max-width: 1100px) {
-  .portfolio-section .all-portfolio { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 768px) {
-  .portfolio-section .all-portfolio { grid-template-columns: 1fr; padding: 0 16px; }
+
+/* --- Projects: horizontal scroll on laptop/tablet, stacked on mobile ---
+   Scrolling down slides the project strip sideways. The strip travel
+   distance and container height are set by js/projects-scroll.js so
+   every project passes across the screen with no black/blank gap. */
+@media (min-width: 769px) {
+  .portfolio-section .horizontal-scroll-container { width: 100%; }
+  .portfolio-section .sticky-wrapper { position: sticky; top: 0; height: 100vh; }
+  .portfolio-section .relative-use { position: relative; height: 100%; overflow: hidden; }
+  .portfolio-section .all-portfolio {
+    position: absolute; left: 0; top: 50%;
+    display: flex; align-items: center;
+    width: max-content; height: 80vh;
+    padding: 0 6vw; box-sizing: border-box;
+    will-change: transform;
+  }
+  .portfolio-section .single-portfolio { flex: 0 0 auto; }
 }
