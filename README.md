@@ -1,44 +1,28 @@
-🌐 Personal Portfolio – Priyansh Liya
+# 🌐 Personal Portfolio – Priyansh Liya
+
 🔗 Live Site: https://priyanshliya.netlify.app/
-💻 Repository: GitHub Link
+💻 Repository: https://github.com/Priyansh-0-1/Portfolio_Priyansh
 
-📌 Overview
-An intricately designed and fully responsive personal portfolio website crafted to reflect my professional journey, development expertise, and creative flair. This project serves as a digital showcase of my skills, projects, achievements, and technical capabilities.
+## 📌 Overview
+My personal portfolio website showcasing my skills, projects, education and contact details.
 
-🛠️ Tech Stack
-⚙️ HTML5, CSS3, JavaScript (Vanilla)
+## 🛠️ Tech Stack
+- HTML5, CSS3, JavaScript (vanilla)
+- jQuery and Bootstrap 4
+- Font Awesome icons
+- Deployed on Netlify
 
-🎨 Custom UI/UX with an emphasis on modern design aesthetics
+## 💡 Sections
+- About Me
+- Skills
+- Experience
+- Projects with GitHub and live-demo links
+- Education
+- Contact (email / WhatsApp / LinkedIn)
 
-📱 Fully responsive layout across all screen sizes
+## 🚀 Run Locally
+Open `index.html` in a browser, or serve the folder with any static server:
 
-📤 Netlify for smooth deployment and continuous delivery
-
-💡 Features
-🧑‍💼 About Me section outlining my background and interests
-
-🛠️ Skills chart showcasing technical proficiencies
-
-🧾 Projects with direct links and descriptions
-
-🏅 Achievements & Certifications
-
-📬 Contact Form for direct communication
-
-🚀 Deployment
-Deployed live via Netlify with optimized build settings for performance, accessibility, and SEO.
-
-🌟 Highlights
-Minimal yet impactful design for a strong first impression
-
-Clean, modular codebase—easy to scale or repurpose
-
-Represents a balance between professional identity and technical expression
-
-📷 Preview
-✨ Visit the live website to experience it in action:
-🔗 https://priyanshliya.netlify.app/
-
-🤝 Let's Connect
-Feel free to explore, fork, or contribute.
-For collaborations, reach out via the contact form on the website or connect with me on LinkedIn.
+```bash
+npx serve .
+```

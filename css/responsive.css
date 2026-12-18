@@ -1241,3 +1241,43 @@
 		height: 34px;
 	}
 }
+
+/* --- Review fixes (2026-12-18): overflow, hero, accessibility --- */
+html, body { overflow-x: hidden; max-width: 100%; }
+img { max-width: 100%; height: auto; }
+section[id] { scroll-margin-top: 90px; }
+.landing-section .landing-left-text h1 {
+  font-size: var(--font60); font-weight: 600; text-align: center;
+  margin-bottom: 20px; color: #232323;
+}
+.landing-section .landing-left-text h1 span { display: inline-block; }
+.landing-section .landing-left-text h1 .platinum-color { color: #7c4d94; }
+.landing-section .landing-left-text p { color: #4a4a4a; }
+.landing-get-started a { margin: 0 6px 10px; min-height: 44px; }
+.landing-get-started a:focus-visible, a:focus-visible, button:focus-visible,
+.side-menu-burger:focus-visible {
+  outline: 3px solid #7c4d94; outline-offset: 3px;
+}
+.project-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px;
+}
+.project-links img { width: 24px; height: 24px; }
+.about-section p, .advantages-detail p { color: #3d3d3d; }
+@media (max-width: 768px) {
+  .top-nav { padding-left: 12px; padding-right: 12px; }
+  .left-icon-area .logo p { white-space: nowrap; }
+  .portfolio-section .container, .portfolio-section .row { max-width: 100vw; }
+  .portfolio-section [class*="col-"] { max-width: 100%; flex: 0 0 100%; }
+  .text-running-way-sec { overflow: hidden; }
+  .landing-section { margin: 40px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .landing-fade-up-item, .fade-up-item { opacity: 1 !important; transform: none !important; }
+}
