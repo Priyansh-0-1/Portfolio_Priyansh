@@ -1352,3 +1352,13 @@ section[id] { scroll-margin-top: 90px; }
   }
   .portfolio-section .single-portfolio { flex: 0 0 auto; }
 }
+
+/* Collapsed fixed nav: hide the P logo so it does not overlap the
+   hamburger (three lines); show it again when the nav is expanded. */
+.top-nav-sec.fixed-nav .top-nav .logo-img {
+  opacity: 0; visibility: hidden; transition: 0.2s ease-in-out;
+}
+.top-nav-sec.fixed-nav .top-nav-wrapper.clicked .top-nav .logo-img {
+  opacity: 1; visibility: visible;
+}
+.top-nav .left-icon-area { padding-left: 14px; }
