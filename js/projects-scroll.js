@@ -63,7 +63,17 @@
       });
     }
   }
-  window.addEventListener('scroll', syncStep, { passive: true });
-  window.addEventListener('resize', syncStep);
-  syncStep();
+  // Defer to the next frame: the template script registers its scroll
+  // handler on DOMContentLoaded (after this file runs) and would
+  // otherwise overwrite the number after us, lagging one step behind.
+  var queued = false;
+  function queueSync() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; syncStep(); });
+  }
+  window.addEventListener('scroll', queueSync, { passive: true });
+  window.addEventListener('resize', queueSync);
+  document.addEventListener('DOMContentLoaded', queueSync);
+  queueSync();
 })();
