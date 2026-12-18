@@ -33,9 +33,22 @@
       'translate(' + (-progress * travel) + 'px, -50%)';
   }
 
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', layout);
+  // Defer to next frame so we run after the template script's
+  // DOMContentLoaded-registered handlers (see note below).
+  var queued = false;
+  function queueUpdate() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; update(); });
+  }
+  window.addEventListener('scroll', queueUpdate, { passive: true });
+  window.addEventListener('resize', function () {
+    requestAnimationFrame(layout);
+  });
   window.addEventListener('load', layout);
+  document.addEventListener('DOMContentLoaded', function () {
+    requestAnimationFrame(layout);
+  });
   layout();
 })();
 
