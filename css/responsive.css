@@ -1303,3 +1303,26 @@ section[id] { scroll-margin-top: 90px; }
   .logo-img { width: 40px; height: 40px; flex: 0 0 auto; }
 }
 .landing-fade-up-item { transition-delay: 0s !important; }
+
+/* --- Mobile education section: normal flow, no sticky overlap --- */
+@media (max-width: 768px) {
+  .portfolio-section { position: relative; z-index: 1; padding-top: 80px; padding-bottom: 40px; }
+  .process-section { position: relative; z-index: 0; clear: both; }
+  .process-section .process-sticky { display: none !important; }
+  .process-section .section-text-start {
+    position: static; transform: none; display: flex; padding: 40px 16px 10px;
+  }
+  .process-section .process-scroll-area { height: auto; }
+  .process-section .process-moving-path {
+    position: static; height: auto; color: inherit;
+  }
+  .process-section .process-moving-path .process-path-svg-relative {
+    height: auto; margin: 0; padding: 20px 16px 40px;
+    display: flex; flex-direction: column; gap: 48px;
+  }
+  .process-section .process-moving-path .process-path-svg-relative:before { display: none; }
+  .process-section .process-moving-path .process-path-svg-relative .single-process {
+    position: static; transform: none; width: 100%; opacity: 1;
+    flex-direction: column; min-height: 0;
+  }
+}
