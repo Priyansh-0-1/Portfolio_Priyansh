@@ -1281,3 +1281,25 @@ section[id] { scroll-margin-top: 90px; }
   }
   .landing-fade-up-item, .fade-up-item { opacity: 1 !important; transform: none !important; }
 }
+
+/* --- Mobile project layout: stack cards instead of horizontal scroll --- */
+@media (max-width: 768px) {
+  .portfolio-section .horizontal-scroll-container { height: auto; }
+  .portfolio-section .sticky-wrapper { position: static; height: auto; }
+  .portfolio-section .relative-use { overflow: visible; height: auto; }
+  .portfolio-section .all-portfolio {
+    position: static; transform: none !important; width: 100%; height: auto;
+    flex-direction: column; align-items: stretch; padding: 0 16px;
+  }
+  .portfolio-section .single-portfolio {
+    width: 100%; max-width: 100%; height: auto; margin: 0 0 48px;
+  }
+  .portfolio-section .single-portfolio .portfolio-img { height: auto; aspect-ratio: 16 / 10; }
+  .portfolio-section .single-portfolio .portfolio-text { height: auto; padding-left: 4px; }
+  .portfolio-section .single-portfolio h6,
+  .portfolio-section .single-portfolio p,
+  .portfolio-section .single-portfolio span { white-space: normal; }
+  .left-icon-area .logo p { font-size: 17px; }
+  .logo-img { width: 40px; height: 40px; flex: 0 0 auto; }
+}
+.landing-fade-up-item { transition-delay: 0s !important; }
