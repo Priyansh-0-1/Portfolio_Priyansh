@@ -1359,6 +1359,6 @@ section[id] { scroll-margin-top: 90px; }
   display: none !important;
 }
 .top-nav-sec.fixed-nav .top-nav-wrapper.clicked .top-nav .logo-img {
-  display: block !important;
+  display: none !important; /* close (X) icon sits here when expanded */
 }
 .top-nav .left-icon-area { padding-left: 14px; }
