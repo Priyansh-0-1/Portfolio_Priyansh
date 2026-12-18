@@ -38,3 +38,32 @@
   window.addEventListener('load', layout);
   layout();
 })();
+
+// Education journey: circle number must match the step on screen.
+// The template script switches numbers by section-height fractions,
+// which drifted out of sync with the step positions (QA step showed
+// "2"). Pick the step whose centre is closest to the viewport centre.
+(function () {
+  var steps = Array.prototype.slice.call(
+    document.querySelectorAll('.process-section .single-process'));
+  var number = document.querySelector('.process-section .circle-content .number');
+  if (!steps.length || !number) return;
+  function syncStep() {
+    if (window.innerWidth <= 768) return;
+    var mid = window.innerHeight / 2, best = -1, bestDist = Infinity;
+    steps.forEach(function (step, i) {
+      var r = step.getBoundingClientRect();
+      var dist = Math.abs(r.top + r.height / 2 - mid);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    if (best >= 0 && bestDist < window.innerHeight) {
+      number.textContent = String(best + 1);
+      steps.forEach(function (step, i) {
+        step.classList.toggle('current', i === best);
+      });
+    }
+  }
+  window.addEventListener('scroll', syncStep, { passive: true });
+  window.addEventListener('resize', syncStep);
+  syncStep();
+})();
