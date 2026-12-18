@@ -1284,7 +1284,7 @@ section[id] { scroll-margin-top: 90px; }
 
 /* --- Mobile project layout: stack cards instead of horizontal scroll --- */
 @media (max-width: 768px) {
-  .portfolio-section .horizontal-scroll-container { height: auto; }
+  .portfolio-section .horizontal-scroll-container { height: auto !important; }
   .portfolio-section .sticky-wrapper { position: static; height: auto; }
   .portfolio-section .relative-use { overflow: visible; height: auto; }
   .portfolio-section .all-portfolio {
