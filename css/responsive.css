@@ -1243,7 +1243,7 @@
 }
 
 /* --- Review fixes (2026-12-18): overflow, hero, accessibility --- */
-html, body { overflow-x: hidden; max-width: 100%; }
+html, body { overflow-x: clip; max-width: 100%; } /* clip, not hidden: hidden breaks position:sticky pinning */
 img { max-width: 100%; height: auto; }
 section[id] { scroll-margin-top: 90px; }
 .landing-section .landing-left-text h1 {
