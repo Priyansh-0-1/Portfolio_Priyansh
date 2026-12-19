@@ -1362,3 +1362,7 @@ section[id] { scroll-margin-top: 90px; }
   display: none !important; /* close (X) icon sits here when expanded */
 }
 .top-nav .left-icon-area { padding-left: 14px; }
+
+/* Learning Journey heading descenders (g, J) were clipped */
+.process-section .section-text-start { overflow: visible !important; padding-bottom: 18px; }
+.process-section .section-text-start span { display: inline-block; line-height: 1.35 !important; padding-bottom: 0.18em; overflow: visible !important; }
