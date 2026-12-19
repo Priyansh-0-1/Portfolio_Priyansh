@@ -90,3 +90,17 @@
   document.addEventListener('DOMContentLoaded', queueSync);
   queueSync();
 })();
+
+// Circle intro text: template script writes "Explore My Education
+// Journey Now"; rename to Learning to match the heading.
+(function () {
+  var text = document.querySelector('.process-section .circle-content .text');
+  if (!text) return;
+  function rename() {
+    if (text.textContent.indexOf('Education') !== -1) {
+      text.textContent = text.textContent.replace('Education', 'Learning');
+    }
+  }
+  new MutationObserver(rename).observe(text, { childList: true, characterData: true, subtree: true });
+  rename();
+})();
