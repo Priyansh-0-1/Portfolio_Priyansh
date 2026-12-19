@@ -100,8 +100,8 @@
     var walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
     var node;
     while ((node = walker.nextNode())) {
-      if (node.nodeValue.indexOf('Education') !== -1) {
-        node.nodeValue = node.nodeValue.replace('Education', 'Learning');
+      if (/education/i.test(node.nodeValue)) {
+        node.nodeValue = node.nodeValue.replace(/education/gi, function (m) { return m[0] === 'E' ? 'Learning' : 'learning'; });
       }
     }
   }
