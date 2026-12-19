@@ -97,8 +97,12 @@
   var text = document.querySelector('.process-section .circle-content .text');
   if (!text) return;
   function rename() {
-    if (text.textContent.indexOf('Education') !== -1) {
-      text.textContent = text.textContent.replace('Education', 'Learning');
+    var walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue.indexOf('Education') !== -1) {
+        node.nodeValue = node.nodeValue.replace('Education', 'Learning');
+      }
     }
   }
   new MutationObserver(rename).observe(text, { childList: true, characterData: true, subtree: true });
