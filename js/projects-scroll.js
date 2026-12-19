@@ -102,5 +102,8 @@
     }
   }
   new MutationObserver(rename).observe(text, { childList: true, characterData: true, subtree: true });
+  window.addEventListener('scroll', rename, { passive: true });
+  var tries = 0;
+  var timer = setInterval(function () { rename(); if (++tries > 40) clearInterval(timer); }, 250);
   rename();
 })();
