@@ -98,16 +98,21 @@
   if (!text) return;
   function rename() {
     var walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
-    var node;
+    var node, changed = false;
     while ((node = walker.nextNode())) {
       if (/education/i.test(node.nodeValue)) {
-        node.nodeValue = node.nodeValue.replace(/education/gi, function (m) { return m[0] === 'E' ? 'Learning' : 'learning'; });
+        node.nodeValue = node.nodeValue.replace(/education/gi, function (m) {
+          return m[0] === 'E' ? 'Learning' : 'learning';
+        });
+        changed = true;
       }
     }
+    return changed;
   }
-  new MutationObserver(rename).observe(text, { childList: true, characterData: true, subtree: true });
-  window.addEventListener('scroll', rename, { passive: true });
-  var tries = 0;
-  var timer = setInterval(function () { rename(); if (++tries > 40) clearInterval(timer); }, 250);
-  rename();
+  if (rename()) return;
+  var observer = new MutationObserver(function () {
+    if (rename()) observer.disconnect();
+  });
+  observer.observe(text, { childList: true, characterData: true, subtree: true });
+  setTimeout(function () { observer.disconnect(); }, 10000);
 })();
