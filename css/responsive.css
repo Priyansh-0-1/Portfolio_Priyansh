@@ -1372,25 +1372,3 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, button, .button-look { font-family: 'R
 
 /* About section vertical divider: center on viewport width */
 .about-section .row::after { left: 50% !important; transform: translateX(-50%) !important; margin-left: auto !important; margin-right: auto !important; }
-
-/* Experience 3-board sticky: vertically center board content */
-@media screen and (min-width: 1000px) {
-  .three-board-section .single-board { display: flex; align-items: center; }
-  .three-board-section .single-board:nth-child(3) { z-index: 7; box-shadow: 5px 5px 5px #d9d9d9; background-color: #fff; }
-}
-@media screen and (max-width: 999px) {
-  .three-board-section .single-board { position: relative; height: auto; padding: 40px 0; }
-}
-
-/* Experience simple fade-up (one board, no sticky) */
-.exp-fade { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
-.exp-fade.exp-visible { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .exp-fade { opacity: 1; transform: none; transition: none; } }
-.three-board-section .exp-fade { margin: 0 0 22px 0 !important; padding: 0 !important; }
-.three-board-section .exp-fade .three-board-desc { padding: 0 !important; margin: 0 !important; }
-.three-board-section .exp-fade h6 { margin: 0 !important; line-height: 1.6; }
-.three-board-section .advantages-detail { padding-top: 10px !important; padding-bottom: 30px !important; }
-.three-board-section > .container .fade-up-item { opacity: 1 !important; visibility: visible !important; transform: none !important; }
-.three-board-section .advantages-detail .container { margin: 0 0 22px 0 !important; padding: 0 !important; }
-.three-board-section .advantages-detail .three-board-desc { padding: 0 !important; margin: 0 !important; }
-.three-board-section .advantages-detail h6 { margin: 0 !important; line-height: 1.6; }
