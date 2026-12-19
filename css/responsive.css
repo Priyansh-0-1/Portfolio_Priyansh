@@ -1366,3 +1366,6 @@ section[id] { scroll-margin-top: 90px; }
 /* Learning Journey heading descenders (g, J) were clipped */
 .process-section .section-text-start { overflow: visible !important; padding-bottom: 18px; }
 .process-section .section-text-start span { display: inline-block; line-height: 1.35 !important; padding-bottom: 0.18em; overflow: visible !important; }
+
+/* Raleway was declared in style.css but not rendering; enforce with fallback */
+body, h1, h2, h3, h4, h5, h6, p, a, span, button, .button-look { font-family: 'Raleway', Arial, sans-serif !important; }
