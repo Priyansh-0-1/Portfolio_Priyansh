@@ -1391,3 +1391,6 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, button, .button-look { font-family: 'R
 .three-board-section .exp-fade h6 { margin: 0 !important; line-height: 1.6; }
 .three-board-section .advantages-detail { padding-top: 10px !important; padding-bottom: 30px !important; }
 .three-board-section > .container .fade-up-item { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+.three-board-section .advantages-detail .container { margin: 0 0 22px 0 !important; padding: 0 !important; }
+.three-board-section .advantages-detail .three-board-desc { padding: 0 !important; margin: 0 !important; }
+.three-board-section .advantages-detail h6 { margin: 0 !important; line-height: 1.6; }
