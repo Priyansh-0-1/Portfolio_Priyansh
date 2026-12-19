@@ -1381,3 +1381,8 @@ body, h1, h2, h3, h4, h5, h6, p, a, span, button, .button-look { font-family: 'R
 @media screen and (max-width: 999px) {
   .three-board-section .single-board { position: relative; height: auto; padding: 40px 0; }
 }
+
+/* Experience simple fade-up (one board, no sticky) */
+.exp-fade { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+.exp-fade.exp-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .exp-fade { opacity: 1; transform: none; transition: none; } }

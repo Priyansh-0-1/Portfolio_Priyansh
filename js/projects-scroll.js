@@ -116,3 +116,25 @@
   observer.observe(text, { childList: true, characterData: true, subtree: true });
   setTimeout(function () { observer.disconnect(); }, 10000);
 })();
+
+// Experience bullets: fade/slide in one by one on scroll.
+(function () {
+  var items = document.querySelectorAll('.exp-fade');
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('exp-visible'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('exp-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  items.forEach(function (el, i) {
+    el.style.transitionDelay = (i * 0.08) + 's';
+    observer.observe(el);
+  });
+})();
